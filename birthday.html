@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday – Mrs. Tanushree Dasgupta</title>
+ 
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Pacifico&display=swap%22 rel="stylesheet">
+ 
+<style>
+/* ===== BACKGROUND ===== */
+body{
+    margin:0;
+    min-height:100vh;
+    background:linear-gradient(-45deg,#667eea,#764ba2,#ff6a88,#6f42c1);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+    font-family:'Poppins',sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+ 
+/* ===== CARD ===== */
+.card{
+    background:rgba(255,255,255,.97);
+    border-radius:35px;
+    padding:40px 25px;
+    max-width:900px;
+    width:95%;
+    text-align:center;
+    box-shadow:0 40px 90px rgba(0,0,0,.35);
+    animation:cardIn 1s ease;
+}
+@keyframes cardIn{
+    from{transform:scale(.8);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+.card.glow{
+    box-shadow:0 0 70px rgba(255,106,136,.9),
+               0 0 120px rgba(111,66,193,.9);
+}
+ 
+/* ===== TITLE ===== */
+h1{
+    font-weight:700;
+    font-size:clamp(2.2rem,5vw,3.2rem);
+    background:linear-gradient(90deg,#ff6a88,#6f42c1);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:bounce 1.6s infinite;
+}
+@keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-8px)}
+}
+ 
+/* ===== CAKE ===== */
+.cake{
+    font-size:4rem;
+    animation:cakeBounce 1.5s infinite;
+}
+@keyframes cakeBounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-14px)}
+}
+ 
+/* ===== PROFILE ===== */
+.profile{
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    object-fit:cover;
+    margin:20px auto;
+    box-shadow:0 0 40px rgba(111,66,193,.6);
+    animation:glow 2.5s infinite alternate;
+}
+@keyframes glow{
+    from{box-shadow:0 0 25px rgba(255,106,136,.6)}
+    to{box-shadow:0 0 55px rgba(111,66,193,.9)}
+}
+ 
+/* ===== BUTTON ===== */
+.btn-surprise{
+    background:linear-gradient(135deg,#ff6a88,#6f42c1);
+    border:none;
+    border-radius:50px;
+    padding:14px 36px;
+    font-size:1.1rem;
+    font-weight:600;
+    color:#fff;
+    transition:.3s;
+}
+.btn-surprise:hover{
+    transform:translateY(-4px) scale(1.05);
+    box-shadow:0 15px 35px rgba(111,66,193,.6);
+}
+ 
+/* ===== CONFETTI ===== */
+.confetti{
+    position:fixed;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    animation:fall linear forwards;
+    z-index:999;
+}
+@keyframes fall{
+    from{transform:translateY(-10vh);opacity:1}
+    to{transform:translateY(110vh);opacity:0}
+}
+ 
+/* ===== BALLOONS ===== */
+.balloon{
+    position:fixed;
+    bottom:-150px;
+    font-size:2.5rem;
+    animation:floatUp 9s linear infinite;
+    opacity:.85;
+}
+@keyframes floatUp{
+    from{transform:translateY(0)}
+    to{transform:translateY(-130vh)}
+}
+ 
+/* ===== FOOTER ===== */
+.signature{
+    font-family:'Pacifico',cursive;
+    font-size:1.2rem;
+    margin-top:25px;
+}
+ 
+/* ===== UTIL ===== */
+.hidden{display:none}
+</style>
+</head>
+ 
+<body>
+ 
+<!-- 🎈 BALLOONS -->
+<div class="balloon" style="left:10%">🎈</div>
+<div class="balloon" style="left:30%;animation-delay:2s">🎈</div>
+<div class="balloon" style="left:55%;animation-delay:4s">🎈</div>
+<div class="balloon" style="left:75%;animation-delay:1s">🎈</div>
+ 
+<div class="card" id="card">
+ 
+    <div class="cake">🎂</div>
+ 
+    <h1>Mrs. Tanushree Dasgupta</h1>
+ 
+    <img src="tanushree.jfif" alt="Profile" class="profile">
+ 
+    <p class="text-muted mb-1">Management & Administration</p>
+ 
+    <p class="mt-3">
+        On behalf of <strong>Tidy Infotech</strong>,  
+        wishing you a day filled with joy, success and positivity 🌸
+</p>
+ 
+    <button class="btn-surprise mt-3" onclick="celebrate()">
+        🎉 Click for Birthday Surprise
+</button>
+ 
+    <div id="msg" class="hidden mt-4">
+<h4 class="text-success">🎊 Warm Birthday Wishes 🎊</h4>
+<p>
+            Your leadership and guidance inspire us every day.  
+            May the year ahead bring happiness, growth and success 💐
+</p>
+<hr>
+</div>
+ 
+    <div class="signature">
+        With warm wishes,<br>
+<strong>Momtaj Khatun</strong><br>
+<span class="text-muted">Test Engineer Intern</span>
+</div>
+ 
+</div>
+ 
+<!-- 🎵 Free Online Birthday Song -->
+<audio id="birthdaySong" preload="auto">
+<source src="https://www.orangefreesounds.com/wp-content/uploads/2016/06/Happy-birthday-song.mp3" type="audio/mpeg">
+</audio>
+ 
+<script>
+let fadeInterval;
+ 
+function celebrate(){
+    document.getElementById("msg").classList.remove("hidden");
+ 
+    const card = document.getElementById("card");
+    card.classList.add("glow");
+    setTimeout(()=>card.classList.remove("glow"),3000);
+ 
+    // 🎵 Play online birthday song
+    const song = document.getElementById("birthdaySong");
+    song.volume = 0;
+    song.currentTime = 0;
+    song.play();
+ 
+    clearInterval(fadeInterval);
+    fadeInterval = setInterval(()=>{
+        if(song.volume < 0.8){
+            song.volume += 0.05;
+        } else {
+            clearInterval(fadeInterval);
+        }
+    }, 200);
+ 
+    // 🎊 Confetti
+    for(let i=0;i<160;i++){
+        const c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=[
+            "#ff6a88","#6f42c1","#ffd700","#00eaff","#7CFC00"
+        ][Math.floor(Math.random()*5)];
+        c.style.animationDuration=(Math.random()*2+3)+"s";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),5000);
+    }
+ 
+    // ⏹ Stop music after 12s
+    setTimeout(()=>{
+        song.pause();
+        song.currentTime = 0;
+    }, 12000);
+}
+</script>
+ 
+</body>
+</html>
